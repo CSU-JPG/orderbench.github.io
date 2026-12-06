@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f4">
+  <title>OrderBench — Temporal &amp; Causal Reasoning</title>
+  <meta name="description" content="OrderBench: a unified benchmark for temporal and causal reasoning across multimodal, world-model, and embodied AI systems. 4,000 event sequences, 74 subcategories, three evaluation protocols.">
+  <meta property="og:title" content="OrderBench: A Unified Benchmark for Temporal and Causal Reasoning Across Multimodal, World-Model, and Embodied AI Systems">
+  <meta property="og:description" content="A unified benchmark for temporal and causal reasoning across multimodal, world-model, and embodied AI systems.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%2F%3E">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/site-config.js"></script>
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/app.js"></script>
+  <script defer src="assets/demo-examples.js"></script>
+  <script defer src="assets/explorer.js"></script>
+  <script defer src="assets/protocol-demos.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#abstract">Skip to abstract</a>
+  <main id="main">
+    <header class="hero wrap">
+      <h1 id="hero-title" class="paper-title"><strong>OrderBench:</strong> A Unified Benchmark for Temporal and Causal Reasoning Across Multimodal, World-Model, and Embodied AI Systems</h1>
+      <p class="author-line" id="authors"><span class="author-name">Wanfang Yang<sup title="Equal contribution">1*</sup></span>, <span class="author-name">Zechen Bai<sup title="Equal contribution">2*</sup></span>, <span class="author-name">Weiming Han<sup>3</sup></span>, <span class="author-name">Zijian Zhang<sup>1</sup></span>, <span class="author-name">Rui Yan<sup>4</sup></span>, <span class="author-name">Fuwei Zhang<sup>3</sup></span>, <span class="author-name">Min Li<sup>1</sup></span>, <span class="author-name">Alex Jinpeng Wang<sup title="Corresponding author">1†</sup></span></p>
+      <p class="affiliation" id="affiliation"><span class="affiliation-item"><sup>1</sup>Central South University</span><span class="affiliation-item"><sup>2</sup>National University of Singapore</span><span class="affiliation-item"><sup>3</sup>North University of China</span><span class="affiliation-item"><sup>4</sup>Nanjing University of Science and Technology</span></p>
+      <p class="author-note" id="author-notes"><span id="equal-contribution-note"><sup>*</sup>Indicates Equal Contribution</span><span id="corresponding-note"><sup>†</sup> Corresponding author</span></p>
+      <div class="resource-links">
+        <a class="button primary" href="assets/papers/orderbench.pdf" data-resource="paperUrl" target="_blank" rel="noopener"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5z" fill="currentColor"/><path d="M14 2v6h5M8 17c2-1 4-4 4-7 0 3 1 5 4 6-3-1-6-1-8 1z" fill="none" stroke="#363636" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>Paper</a>
+        <a class="button muted" data-resource="codeUrl" aria-disabled="true" aria-label="Code (coming soon)" title="Code — coming soon"><svg class="resource-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .6a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .6z"/></svg>Code</a>
+        <a class="button muted" data-resource="datasetUrl" aria-disabled="true" aria-label="Dataset (coming soon)" title="Dataset — coming soon"><span class="resource-emoji" aria-hidden="true">🤗</span>Dataset</a>
+      </div>
+    </header>
+
+    <section class="section overview-section wrap" id="overview" aria-label="OrderBench benchmark overview">
+      <figure class="overview-figure">
+        <button class="figure-button overview-image" data-image="assets/images/overview.webp" data-caption="OrderBench overview · Main paper, Figure 1" aria-label="Enlarge the OrderBench overview">
+          <img src="assets/images/overview.webp" width="2108" height="1154" alt="OrderBench overview: MLLMs reconstruct temporal order, VLAs estimate event progress, and world models predict future frames using a shared event-centric dataset." loading="lazy">
+        </button>
+      </figure>
+    </section>
+
+    <section class="section abstract-section wrap" id="abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p class="abstract-text">Intelligent systems that operate in the real world, whether generating future predictions, executing embodied instructions, or interpreting complex visual scenes, share a common prerequisite: the ability to reason about when and why events occur. Despite this shared dependency, multimodal large language models (MLLMs), world models, and vision-language-action systems (VLAs) have historically been evaluated in isolation, with no unified framework for exposing their common limitations in temporal reasoning and event progression understanding. We introduce <strong>OrderBench</strong>, which identifies temporal ordering as a natural intersection across these model families and enables task-aligned evaluation under a shared event-centric data foundation. OrderBench adapts this foundation to each model family’s strengths: frame ranking for MLLMs, task progress estimation for VLAs, and future-frame prediction for world models. The resulting benchmark contains 4,000 event sequences spanning the Daily Life and Robot domains. Extensive experiments show that even advanced models struggle substantially: in the two ordering-based protocols, the best performance remains below 40% accuracy, with gaps of approximately 10–20 percentage points between daily and robotic scenarios. We further investigate training-free contextual and reasoning strategies, together with supervised fine-tuning. The results show that structured context and explicit relational reasoning yield modest gains, while supervised adaptation more clearly improves complete-sequence recovery. We believe OrderBench will support future research on temporally robust and causally aware world models and embodied AI systems.</p>
+    </section>
+
+    <section class="protocol-demos wrap" id="interactive-demo" aria-label="Interactive evaluation protocols">
+      <div class="demo-tabs" role="tablist" aria-label="Interactive evaluation protocol">
+        <button type="button" id="demo-tab-ordering" data-demo="ordering" role="tab" aria-selected="true" aria-controls="demo-ordering">Temporal ordering</button>
+        <button type="button" id="demo-tab-progress" data-demo="progress" role="tab" aria-selected="false" aria-controls="demo-progress" tabindex="-1">Progress estimation</button>
+        <button type="button" id="demo-tab-prediction" data-demo="prediction" role="tab" aria-selected="false" aria-controls="demo-prediction" tabindex="-1">Future prediction</button>
+      </div>
+    <div class="explorer demo-panel" id="demo-ordering" role="tabpanel" aria-labelledby="demo-tab-ordering">
+      <div class="explorer-top">
+        <h2 id="explorer-title">Temporal ordering</h2>
+        <div class="example-controls">
+          <span class="domain-tag" id="example-tag">Daily Life · Plant growth</span>
+          <div class="example-pager" role="group" aria-label="Browse examples">
+            <button type="button" class="example-arrow" id="previous-example" aria-label="Previous example" aria-controls="frame-strip" title="Previous example"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+            <span class="example-counter" id="example-counter">1 / 6</span>
+            <button type="button" class="example-arrow" id="next-example" aria-label="Next example" aria-controls="frame-strip" title="Next example"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <span class="sr-only" id="example-announcement" role="status" aria-atomic="true"></span>
+      <p class="explorer-description">Recover the chronological order of five shuffled observations.</p>
+      <div class="frame-strip" id="frame-strip" aria-label="Five frames showing sunflower growth"></div>
+      <div class="sequence-footer">
+        <div class="sequence-status"><span id="sequence-label">Shuffled observations</span><p id="sequence-message" aria-live="polite">Use the arrows to reorder the frames.</p></div>
+        <div class="demo-actions"><button type="button" class="button small" id="shuffle-button">⤨ Shuffle</button><button type="button" class="button small dark" id="reveal-button">Reveal order →</button></div>
+      </div>
+      <noscript><p>Enable JavaScript for the frame-ordering example.</p></noscript>
+    </div>
+      <div class="explorer demo-panel" id="demo-progress" role="tabpanel" aria-labelledby="demo-tab-progress" hidden>
+        <div class="explorer-top">
+          <h2 id="progress-title">Event progress estimation</h2>
+          <div class="example-controls">
+            <span class="domain-tag" id="progress-tag">Robot · Document stamping</span>
+            <div class="example-pager" role="group" aria-label="Browse event progress estimation examples">
+              <button type="button" class="example-arrow" id="progress-previous" aria-label="Previous example" aria-controls="progress-strip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+              <span class="example-counter" id="progress-counter">1 / 6</span>
+              <button type="button" class="example-arrow" id="progress-next" aria-label="Next example" aria-controls="progress-strip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <span class="sr-only" id="progress-announcement" role="status" aria-atomic="true"></span>
+        <p class="explorer-description" id="progress-description">Set each frame’s progress from 0% (start) to 100% (goal complete).</p>
+        <p class="demo-goal" id="progress-goal"></p>
+        <div class="frame-strip" id="progress-strip" aria-label="Assign progress percentages to five shuffled frames"></div>
+        <div class="sequence-footer">
+          <div class="sequence-status" aria-live="polite"><span id="progress-label"></span><p id="progress-message"></p><p class="reference-order" id="progress-reference" hidden></p></div>
+          <div class="demo-actions"><button type="button" class="button small" id="progress-reset">Reset</button><button type="button" class="button small" id="progress-reveal">Restore correct order</button><button type="button" class="button small dark" id="progress-check">Check temporal order →</button></div>
+        </div>
+      </div>
+      <div class="explorer demo-panel" id="demo-prediction" role="tabpanel" aria-labelledby="demo-tab-prediction" hidden>
+        <div class="explorer-top">
+          <h2 id="prediction-title">Future-frame prediction</h2>
+          <div class="example-controls">
+            <span class="domain-tag" id="prediction-tag">Daily Life · Sunrise</span>
+            <div class="example-pager" role="group" aria-label="Browse future-frame prediction examples">
+              <button type="button" class="example-arrow" id="prediction-previous" aria-label="Previous example" aria-controls="prediction-strip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+              <span class="example-counter" id="prediction-counter">1 / 6</span>
+              <button type="button" class="example-arrow" id="prediction-next" aria-label="Next example" aria-controls="prediction-strip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <span class="sr-only" id="prediction-announcement" role="status" aria-atomic="true"></span>
+        <p class="explorer-description">Use four ordered observations and the event description to anticipate the next state.</p>
+        <p class="demo-goal" id="prediction-goal"></p>
+        <div class="frame-strip" id="prediction-strip" aria-label="Four observed frames and a hidden fifth frame"></div>
+        <div class="sequence-footer">
+          <div class="sequence-status" aria-live="polite"><span id="prediction-label"></span><p id="prediction-message"></p></div>
+          <div class="demo-actions"><button type="button" class="button small" id="prediction-reset">Reset</button><button type="button" class="button small dark" id="prediction-reveal">Reveal next frame →</button></div>
+        </div>
+      </div>
+    </section>
+    <div class="stats-band wrap" aria-label="Benchmark statistics">
+      <div><strong>4,000</strong><span>Event sequences</span></div><div><strong>5 <small>frames</small></strong><span>Per event</span></div><div><strong>74</strong><span>Subcategories</span></div><div><strong>3</strong><span>Evaluation protocols</span></div>
+    </div>
+
+    <section class="section wrap" id="results" aria-labelledby="results-title">
+      <div class="section-heading"><h2 id="results-title">Experiments</h2></div>
+      <div class="results-shell">
+        <div class="result-topbar">
+        <div class="result-tabs" role="tablist" aria-label="Evaluation protocol">
+          <button role="tab" aria-selected="true" aria-controls="result-panel" id="tab-ordering" data-protocol="ordering">Temporal ordering</button>
+          <button role="tab" aria-selected="false" aria-controls="result-panel" id="tab-progress" data-protocol="progress" tabindex="-1">Progress estimation</button>
+          <button role="tab" aria-selected="false" aria-controls="result-panel" id="tab-prediction" data-protocol="prediction" tabindex="-1">Future prediction</button>
+        </div>
+        </div>
+        <div id="result-panel" role="tabpanel" aria-labelledby="tab-ordering" tabindex="0">
+          <h3 class="sr-only" id="result-title">Multi-image temporal ordering</h3>
+          <div class="result-toolbar">
+            <div class="domain-switch" role="group" aria-label="Result domain"><button type="button" data-domain="both" aria-pressed="false">Both domains</button><button type="button" data-domain="daily" aria-pressed="true"><span class="domain-dot daily-dot" aria-hidden="true"></span>Daily Life</button><button type="button" data-domain="robot" aria-pressed="false"><span class="domain-dot robot-dot" aria-hidden="true"></span>Robot</button></div>
+          </div>
+          <p class="result-description" id="result-description"></p>
+          <div class="table-scroll" role="region" aria-label="Scrollable model results" tabindex="0"><table id="results-table"><caption class="sr-only" id="table-caption">Model results</caption><thead id="results-head"></thead><tbody id="results-body"></tbody></table></div>
+          <div class="table-footer"><span class="best-key">Best score</span></div>
+        </div>
+      </div>
+      <div class="metric-legend" id="metric-legend"></div>
+      <noscript><p class="noscript">Enable JavaScript for the result tables, or read Tables 1, 2 and 4 in the <a href="assets/papers/orderbench.pdf">paper</a>.</p></noscript>
+    </section>
+
+    <section class="section wrap" id="benchmark" aria-labelledby="benchmark-title">
+      <div class="section-heading"><h2 id="benchmark-title">Dataset Examples</h2></div>
+      <div class="domain-grid">
+        <article class="domain-card daily">
+          <div class="domain-top">
+            <div class="domain-head"><span class="domain-icon" aria-hidden="true">↗</span><div><h3>Daily Life</h3><p>2,000 sequences · 35 subcategories</p></div></div>
+            <div class="domain-details">
+              <p class="domain-description">Everyday events, natural processes, and skilled activities.</p>
+              <ul class="category-chips" aria-label="Daily Life categories">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4v16M6.3 6.3c7.6 0 11.4 3.8 11.4 11.4M6.3 17.7c0-7.6 3.8-11.4 11.4-11.4"/></svg>Sports</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5 9v11h14V9M9 20v-7h6v7"/></svg>Daily activities</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7 15h10"/></svg>Science</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V4h8v3M3 12a20 20 0 0 0 18 0M12 12v3"/></svg>Professional skills</li>
+              </ul>
+            </div>
+            <span class="domain-fraction">50%</span>
+          </div>
+          <div class="domain-viewer">
+            <div class="domain-image" role="region" aria-label="Scrollable Daily Life examples" tabindex="0">
+              <figure class="dataset-sample">
+                <figcaption><span class="sample-number" aria-hidden="true">01</span>Sunrise over the mountains</figcaption>
+                <div class="sample-frames">
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 189;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-0.961538%;top:-35.978836%;" alt="Sunrise over the mountains — frame 1 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 189;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-101.442308%;top:-35.978836%;" alt="Sunrise over the mountains — frame 2 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 189;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-201.923077%;top:-35.978836%;" alt="Sunrise over the mountains — frame 3 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 189;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-302.403846%;top:-35.978836%;" alt="Sunrise over the mountains — frame 4 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:414 / 189;"><img src="assets/images/daily-examples.webp" style="width:507.004831%;left:-404.830918%;top:-35.978836%;" alt="Sunrise over the mountains — frame 5 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                </div>
+              </figure>
+              <figure class="dataset-sample">
+                <figcaption><span class="sample-number" aria-hidden="true">02</span>Copper(II) hydroxide reaction</figcaption>
+                <div class="sample-frames">
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 195;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-0.961538%;top:-195.897436%;" alt="Copper(II) hydroxide reaction — frame 1 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 195;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-101.442308%;top:-195.897436%;" alt="Copper(II) hydroxide reaction — frame 2 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 195;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-201.923077%;top:-195.897436%;" alt="Copper(II) hydroxide reaction — frame 3 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 195;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-302.403846%;top:-195.897436%;" alt="Copper(II) hydroxide reaction — frame 4 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:414 / 195;"><img src="assets/images/daily-examples.webp" style="width:507.004831%;left:-404.830918%;top:-195.897436%;" alt="Copper(II) hydroxide reaction — frame 5 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                </div>
+              </figure>
+              <figure class="dataset-sample">
+                <figcaption><span class="sample-number" aria-hidden="true">03</span>Cooking meat</figcaption>
+                <div class="sample-frames">
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 197;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-0.961538%;top:-353.807107%;" alt="Cooking meat — frame 1 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 197;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-101.442308%;top:-353.807107%;" alt="Cooking meat — frame 2 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 197;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-201.923077%;top:-353.807107%;" alt="Cooking meat — frame 3 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 197;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-302.403846%;top:-353.807107%;" alt="Cooking meat — frame 4 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:414 / 197;"><img src="assets/images/daily-examples.webp" style="width:507.004831%;left:-404.830918%;top:-353.807107%;" alt="Cooking meat — frame 5 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                </div>
+              </figure>
+              <figure class="dataset-sample">
+                <figcaption><span class="sample-number" aria-hidden="true">04</span>Solar eclipse</figcaption>
+                <div class="sample-frames">
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 198;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-0.961538%;top:-512.121212%;" alt="Solar eclipse — frame 1 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 198;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-101.442308%;top:-512.121212%;" alt="Solar eclipse — frame 2 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 198;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-201.923077%;top:-512.121212%;" alt="Solar eclipse — frame 3 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 198;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-302.403846%;top:-512.121212%;" alt="Solar eclipse — frame 4 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:414 / 198;"><img src="assets/images/daily-examples.webp" style="width:507.004831%;left:-404.830918%;top:-512.121212%;" alt="Solar eclipse — frame 5 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                </div>
+              </figure>
+              <figure class="dataset-sample">
+                <figcaption><span class="sample-number" aria-hidden="true">05</span>Basketball shot</figcaption>
+                <div class="sample-frames">
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 221;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-0.961538%;top:-610.859729%;" alt="Basketball shot — frame 1 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 221;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-101.442308%;top:-610.859729%;" alt="Basketball shot — frame 2 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 221;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-201.923077%;top:-610.859729%;" alt="Basketball shot — frame 3 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 221;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-302.403846%;top:-610.859729%;" alt="Basketball shot — frame 4 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:414 / 221;"><img src="assets/images/daily-examples.webp" style="width:507.004831%;left:-404.830918%;top:-610.859729%;" alt="Basketball shot — frame 5 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                </div>
+              </figure>
+              <figure class="dataset-sample">
+                <figcaption><span class="sample-number" aria-hidden="true">06</span>Building a snowman</figcaption>
+                <div class="sample-frames">
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 190;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-0.961538%;top:-896.315789%;" alt="Building a snowman — frame 1 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 190;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-101.442308%;top:-896.315789%;" alt="Building a snowman — frame 2 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 190;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-201.923077%;top:-896.315789%;" alt="Building a snowman — frame 3 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 190;"><img src="assets/images/daily-examples.webp" style="width:504.567308%;left:-302.403846%;top:-896.315789%;" alt="Building a snowman — frame 4 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:414 / 190;"><img src="assets/images/daily-examples.webp" style="width:507.004831%;left:-404.830918%;top:-896.315789%;" alt="Building a snowman — frame 5 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                </div>
+              </figure>
+              <figure class="dataset-sample">
+                <figcaption><span class="sample-number" aria-hidden="true">07</span>Cleaning a plate</figcaption>
+                <div class="sample-frames">
+                  <div class="sample-frame"><div class="sample-crop" style="width:38.707627%;aspect-ratio:203 / 295;"><img src="assets/images/daily-examples.webp" style="width:1033.990148%;left:-3.940887%;top:-685.084746%;" alt="Cleaning a plate — frame 1 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:38.707627%;aspect-ratio:203 / 295;"><img src="assets/images/daily-examples.webp" style="width:1033.990148%;left:-104.926108%;top:-685.084746%;" alt="Cleaning a plate — frame 2 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:38.707627%;aspect-ratio:203 / 295;"><img src="assets/images/daily-examples.webp" style="width:1033.990148%;left:-205.911330%;top:-685.084746%;" alt="Cleaning a plate — frame 3 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:38.516949%;aspect-ratio:202 / 295;"><img src="assets/images/daily-examples.webp" style="width:1039.108911%;left:-308.415842%;top:-685.084746%;" alt="Cleaning a plate — frame 4 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:38.516949%;aspect-ratio:202 / 295;"><img src="assets/images/daily-examples.webp" style="width:1039.108911%;left:-409.405941%;top:-685.084746%;" alt="Cleaning a plate — frame 5 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                </div>
+              </figure>
+              <figure class="dataset-sample">
+                <figcaption><span class="sample-number" aria-hidden="true">08</span>Plant growth</figcaption>
+                <div class="sample-frames">
+                  <div class="sample-frame"><div class="sample-crop" style="width:38.516949%;aspect-ratio:202 / 295;"><img src="assets/images/daily-examples.webp" style="width:1039.108911%;left:-533.663366%;top:-685.084746%;" alt="Plant growth — frame 1 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:38.516949%;aspect-ratio:202 / 295;"><img src="assets/images/daily-examples.webp" style="width:1039.108911%;left:-634.653465%;top:-685.084746%;" alt="Plant growth — frame 2 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:38.516949%;aspect-ratio:202 / 295;"><img src="assets/images/daily-examples.webp" style="width:1039.108911%;left:-735.643564%;top:-685.084746%;" alt="Plant growth — frame 3 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:38.516949%;aspect-ratio:202 / 295;"><img src="assets/images/daily-examples.webp" style="width:1039.108911%;left:-836.633663%;top:-685.084746%;" alt="Plant growth — frame 4 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:38.516949%;aspect-ratio:202 / 295;"><img src="assets/images/daily-examples.webp" style="width:1039.108911%;left:-937.623762%;top:-685.084746%;" alt="Plant growth — frame 5 of 5" loading="lazy" width="2099" height="2340"></div></div>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </article>
+        <article class="domain-card robot">
+          <div class="domain-top">
+            <div class="domain-head"><span class="domain-icon" aria-hidden="true">⌘</span><div><h3>Robot</h3><p>2,000 sequences · 39 subcategories</p></div></div>
+            <div class="domain-details">
+              <p class="domain-description">Goal-directed manipulation and embodied interactions.</p>
+              <ul class="category-chips" aria-label="Robot categories">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8M7.5 5.5l9 5"/></svg>Basic tasks</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5 9v11h14V9M9 20v-7h6v7"/></svg>Household</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18M20 21V3c-4 2-5 6-5 10h5"/></svg>Kitchen</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Precision</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Robot sports</li>
+              </ul>
+            </div>
+            <span class="domain-fraction">50%</span>
+          </div>
+          <div class="domain-viewer">
+            <div class="domain-image" role="region" aria-label="Scrollable Robot examples" tabindex="0">
+              <figure class="dataset-sample">
+                <figcaption><span class="sample-number" aria-hidden="true">01</span>Document stamping</figcaption>
+                <div class="sample-frames">
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 232;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-0.961538%;top:-32.758621%;" alt="Document stamping — frame 1 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 232;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-101.442308%;top:-32.758621%;" alt="Document stamping — frame 2 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 232;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-201.923077%;top:-32.758621%;" alt="Document stamping — frame 3 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 232;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-302.403846%;top:-32.758621%;" alt="Document stamping — frame 4 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:414 / 232;"><img src="assets/images/robot-examples.webp" style="width:507.004831%;left:-404.830918%;top:-32.758621%;" alt="Document stamping — frame 5 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                </div>
+              </figure>
+              <figure class="dataset-sample">
+                <figcaption><span class="sample-number" aria-hidden="true">02</span>Threading a needle</figcaption>
+                <div class="sample-frames">
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 223;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-0.961538%;top:-199.103139%;" alt="Threading a needle — frame 1 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 223;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-101.442308%;top:-199.103139%;" alt="Threading a needle — frame 2 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 223;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-201.923077%;top:-199.103139%;" alt="Threading a needle — frame 3 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 223;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-302.403846%;top:-199.103139%;" alt="Threading a needle — frame 4 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:414 / 223;"><img src="assets/images/robot-examples.webp" style="width:507.004831%;left:-404.830918%;top:-199.103139%;" alt="Threading a needle — frame 5 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                </div>
+              </figure>
+              <figure class="dataset-sample">
+                <figcaption><span class="sample-number" aria-hidden="true">03</span>Assembling a table lamp</figcaption>
+                <div class="sample-frames">
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 226;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-0.961538%;top:-355.752212%;" alt="Assembling a table lamp — frame 1 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 226;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-101.442308%;top:-355.752212%;" alt="Assembling a table lamp — frame 2 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 226;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-201.923077%;top:-355.752212%;" alt="Assembling a table lamp — frame 3 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 226;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-302.403846%;top:-355.752212%;" alt="Assembling a table lamp — frame 4 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:414 / 226;"><img src="assets/images/robot-examples.webp" style="width:507.004831%;left:-404.830918%;top:-355.752212%;" alt="Assembling a table lamp — frame 5 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                </div>
+              </figure>
+              <figure class="dataset-sample">
+                <figcaption><span class="sample-number" aria-hidden="true">04</span>Making a sandwich</figcaption>
+                <div class="sample-frames">
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 232;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-0.961538%;top:-506.465517%;" alt="Making a sandwich — frame 1 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 232;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-101.442308%;top:-506.465517%;" alt="Making a sandwich — frame 2 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 232;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-201.923077%;top:-506.465517%;" alt="Making a sandwich — frame 3 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 232;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-302.403846%;top:-506.465517%;" alt="Making a sandwich — frame 4 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:414 / 232;"><img src="assets/images/robot-examples.webp" style="width:507.004831%;left:-404.830918%;top:-506.465517%;" alt="Making a sandwich — frame 5 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                </div>
+              </figure>
+              <figure class="dataset-sample">
+                <figcaption><span class="sample-number" aria-hidden="true">05</span>Robot falling</figcaption>
+                <div class="sample-frames">
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 230;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-0.961538%;top:-668.260870%;" alt="Robot falling — frame 1 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 230;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-101.442308%;top:-668.260870%;" alt="Robot falling — frame 2 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 230;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-201.923077%;top:-668.260870%;" alt="Robot falling — frame 3 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 230;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-302.403846%;top:-668.260870%;" alt="Robot falling — frame 4 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:414 / 230;"><img src="assets/images/robot-examples.webp" style="width:507.004831%;left:-404.830918%;top:-668.260870%;" alt="Robot falling — frame 5 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                </div>
+              </figure>
+              <figure class="dataset-sample">
+                <figcaption><span class="sample-number" aria-hidden="true">06</span>Wiping a cup</figcaption>
+                <div class="sample-frames">
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 230;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-0.961538%;top:-823.478261%;" alt="Wiping a cup — frame 1 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 230;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-101.442308%;top:-823.478261%;" alt="Wiping a cup — frame 2 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 230;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-201.923077%;top:-823.478261%;" alt="Wiping a cup — frame 3 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 230;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-302.403846%;top:-823.478261%;" alt="Wiping a cup — frame 4 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:414 / 230;"><img src="assets/images/robot-examples.webp" style="width:507.004831%;left:-404.830918%;top:-823.478261%;" alt="Wiping a cup — frame 5 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                </div>
+              </figure>
+              <figure class="dataset-sample">
+                <figcaption><span class="sample-number" aria-hidden="true">07</span>Stacking colored blocks</figcaption>
+                <div class="sample-frames">
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 232;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-0.961538%;top:-968.534483%;" alt="Stacking colored blocks — frame 1 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 232;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-101.442308%;top:-968.534483%;" alt="Stacking colored blocks — frame 2 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 232;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-201.923077%;top:-968.534483%;" alt="Stacking colored blocks — frame 3 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:416 / 232;"><img src="assets/images/robot-examples.webp" style="width:504.567308%;left:-302.403846%;top:-968.534483%;" alt="Stacking colored blocks — frame 4 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                  <div class="sample-frame"><div class="sample-crop" style="width:100.000000%;aspect-ratio:414 / 232;"><img src="assets/images/robot-examples.webp" style="width:507.004831%;left:-404.830918%;top:-968.534483%;" alt="Stacking colored blocks — frame 5 of 5" loading="lazy" width="2099" height="2506"></div></div>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap citation-section" id="citation" aria-labelledby="citation-title">
+      <h2 id="citation-title">Citation</h2>
+      <div class="citation-box"><button class="copy-button" id="copy-citation" hidden>Copy BibTeX</button><pre id="bibtex"></pre><span id="copy-status" role="status"></span></div>
+    </section>
+  </main>
+  <footer class="footer wrap"><span>OrderBench</span><a href="#main">Back to top ↑</a></footer>
+  <dialog id="image-dialog" aria-labelledby="image-dialog-caption"><div class="dialog-toolbar"><p id="image-dialog-caption"></p><button id="close-dialog" aria-label="Close enlarged image">Close <span aria-hidden="true">×</span></button></div><div class="dialog-image-wrap"><img id="dialog-image" alt=""></div></dialog>
+</body>
+</html>
