@@ -1,4 +1,3 @@
-/* Edit this file when the project is ready for public release. */
 window.ORDERBENCH_CONFIG = {
   authors: [
     {name: 'Wanfang Yang', affiliations: [1], equalContribution: true},
@@ -16,9 +15,8 @@ window.ORDERBENCH_CONFIG = {
     {id: 3, name: 'North University of China'},
     {id: 4, name: 'Nanjing University of Science and Technology'}
   ],
-  paperUrl: 'assets/papers/orderbench.pdf',
-  codeUrl: '',
-  datasetUrl: '',
+  codeUrl: 'https://github.com/CSU-JPG/OrderBench',
+  datasetUrl: 'https://huggingface.co/datasets/CSU-JPG/OrderBench',
   // Leave empty until the citation is ready.
   bibtex: ''
 };
