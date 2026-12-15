@@ -144,6 +144,9 @@ body.dialog-open { overflow: hidden; }
   .metric-legend { font-size: 10px; gap: 8px 14px; }
   .footer { margin-top: 44px; font-size: 11px; }
 }
+@media (max-width: 350px) {
+  .resource-links .button { padding-inline: 10px; gap: 5px; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {
   .resource-links, .result-tabs, .copy-button, .footer a { display: none !important; }
