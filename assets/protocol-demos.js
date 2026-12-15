@@ -36,22 +36,23 @@
   let progressIndex = 0;
   function progressFeedback() {
     const state = progressStates[progressIndex];
-    const distinct = new Set(state.values).size === 5;
-    const order = [0, 1, 2, 3, 4].sort((a, b) => state.values[a] - state.values[b]);
+    // Match the evaluator's stable sort: equal estimates keep their displayed order.
+    const tied = new Set(state.values).size < shuffledFrames.length;
+    const order = [...shuffledFrames].sort((a, b) => state.values[a] - state.values[b]);
     let pairs = 0;
     for (let i = 0; i < 5; i++) {
-      for (let j = i + 1; j < 5; j++) if (state.values[i] < state.values[j]) pairs++;
+      for (let j = i + 1; j < 5; j++) if (order[i] < order[j]) pairs++;
     }
-    const correct = state.checked && distinct && pairs === 10;
+    const correct = state.checked && pairs === 10;
     $('progress-description').textContent = state.reference
       ? 'The correct sequence, from the start of the event to its completion.'
       : 'Set each frame’s progress from 0% (start) to 100% (goal complete).';
-    $('progress-label').textContent = state.reference ? 'Correct sequence restored' : !state.checked ? 'Estimate event progress' : !distinct ? 'Tied estimates' : correct ? 'Correct order' : 'Try another ranking';
+    $('progress-label').textContent = state.reference ? 'Correct sequence restored' : !state.checked ? 'Estimate event progress' : correct ? 'Correct order' : 'Try another ranking';
     $('progress-message').textContent = state.reference
       ? 'Read the stages from left to right to see how the event unfolds.'
       : !state.checked ? 'Give later frames higher percentages, then check the temporal order.'
-      : !distinct ? 'Use different percentages to define a complete order.'
-        : `${pairs} / 10 pairwise relations correct. Your order: ${order.map(i => `Frame ${labels[i]}`).join(' → ')}.`;
+      : `${pairs} / 10 pairwise relations correct. Your order: ${order.map(i => `Frame ${labels[i]}`).join(' → ')}.` +
+        (tied ? ' Ties keep the displayed order.' : '');
     $('progress-reference').hidden = !state.reference;
     $('progress-reference').textContent = 'Your estimates are saved. Go back to continue editing them.';
     $('progress-reveal').textContent = state.reference ? 'Back to my estimates' : 'Restore correct order';
