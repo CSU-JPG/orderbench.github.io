@@ -203,19 +203,21 @@
   }
   $$('img:not(#dialog-image)').forEach(watchImage);
 
-  // Fit exactly three complete sample rows, including captions, at any viewport width.
+  // Include the captions and adapt to wrapping on narrow screens.
+  const visibleSamples = 5;
   const sampleWindows = $$('.domain-image');
   function sizeSampleWindows() {
     sampleWindows.forEach(viewer => {
       const rows = viewer.querySelectorAll('.dataset-sample');
-      if (rows.length < 3) return;
-      const height = Math.ceil(rows[2].getBoundingClientRect().bottom - rows[0].getBoundingClientRect().top);
+      if (!rows.length) return;
+      const last = rows[Math.min(visibleSamples, rows.length) - 1];
+      const height = Math.ceil(last.getBoundingClientRect().bottom - rows[0].getBoundingClientRect().top);
       viewer.style.setProperty('--sample-window-height', `${height}px`);
     });
   }
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(sizeSampleWindows);
-    sampleWindows.forEach(viewer => [...viewer.querySelectorAll('.dataset-sample')].slice(0, 3).forEach(row => observer.observe(row)));
+    sampleWindows.forEach(viewer => [...viewer.querySelectorAll('.dataset-sample')].slice(0, visibleSamples).forEach(row => observer.observe(row)));
   } else window.addEventListener('resize', sizeSampleWindows);
   if (document.fonts) document.fonts.ready.then(sizeSampleWindows);
   sizeSampleWindows();

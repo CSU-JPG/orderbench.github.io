@@ -255,7 +255,7 @@ body { background: #f8f7f4; }
 .category-chips li { display: inline-flex; align-items: center; gap: 6px; min-height: 33px; padding: 6px 10px; border: 1px solid var(--category-line); border-radius: 100px; background: var(--category-bg); color: var(--category-ink); font-size: 11px; font-weight: 500; line-height: 1.6; white-space: nowrap; }
 .category-chips svg { flex: 0 0 14px; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .domain-viewer { flex-shrink: 0; position: relative; margin-top: auto; border: 1px solid var(--line); border-bottom: 0; border-radius: 7px 7px 0 0; overflow: hidden; background: #fff; }
-.domain-image { height: var(--sample-window-height,540px); overflow-y: scroll; overflow-x: hidden; overscroll-behavior-y: contain; scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: #a3ad9c #f4f5f1; background: #fff; scroll-snap-type: y proximity; }
+.domain-image { height: var(--sample-window-height,900px); overflow-y: scroll; overflow-x: hidden; overscroll-behavior-y: contain; scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: #a3ad9c #f4f5f1; background: #fff; scroll-snap-type: y proximity; }
 .domain-image:focus-visible { outline-offset: -3px; }
 .dataset-sample { margin: 0; padding: 12px; border-bottom: 1px solid #e9ece5; background: #fff; scroll-snap-align: start; }
 .dataset-sample figcaption { display: flex; align-items: baseline; gap: 9px; margin-bottom: 9px; color: var(--ink); font-size: 13px; font-weight: 500; line-height: 1.5; }
@@ -384,7 +384,7 @@ dialog { width: min(1200px,96vw); }
   .domain-description { font-size: 13px; margin-bottom: 10px; }
   .category-chips { gap: 7px; }
   .category-chips li { font-size: 11px; padding: 6px 9px; }
-  .domain-image { height: var(--sample-window-height,300px); }
+  .domain-image { height: var(--sample-window-height,500px); }
   .dataset-sample { padding: 10px 8px; }
   .dataset-sample figcaption { font-size: 11px; gap: 6px; margin-bottom: 8px; }
   .sample-number { font-size: 10px; }
