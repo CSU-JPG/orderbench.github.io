@@ -85,7 +85,12 @@
     return th;
   }
 
-  function renderResults() {
+  const resultsPerPage = 8;
+  let resultPage = 0;
+  $('#results-prev').addEventListener('click', () => renderResults(resultPage - 1));
+  $('#results-next').addEventListener('click', () => renderResults(resultPage + 1));
+
+  function renderResults(page = 0) {
     const current = data[protocol];
     const domains = domainView === 'both' ? ['daily', 'robot'] : [domainView];
     const rows = [...current.models].sort((a, b) =>
@@ -125,7 +130,14 @@
       });
     });
     const body = $('#results-body'); body.replaceChildren();
-    rows.forEach(row => {
+    const pageCount = Math.ceil(rows.length / resultsPerPage);
+    resultPage = page;
+    $('.result-pages').hidden = pageCount <= 1;
+    $('#results-prev').disabled = page === 0;
+    $('#results-next').disabled = page + 1 >= pageCount;
+    $('#results-page').textContent = `Page ${page + 1} of ${pageCount}`;
+    const start = page * resultsPerPage;
+    rows.slice(start, start + resultsPerPage).forEach(row => {
       // Rank follows metric quality even when the user reverses display order.
       // Equal scores share the same competition rank.
       const position = 1 + current.models.filter(other =>

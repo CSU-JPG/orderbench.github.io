@@ -10,10 +10,10 @@
   <meta property="og:description" content="A unified benchmark for temporal and causal reasoning across multimodal, world-model, and embodied AI systems.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%2F%3E">
-  <link rel="stylesheet" href="assets/styles.css?v=5">
+  <link rel="stylesheet" href="assets/styles.css?v=6">
   <script defer src="assets/site-config.js"></script>
   <script defer src="assets/data.js"></script>
-  <script defer src="assets/app.js?v=5"></script>
+  <script defer src="assets/app.js?v=6"></script>
   <script defer src="assets/demo-examples.js"></script>
   <script defer src="assets/explorer.js"></script>
   <script defer src="assets/protocol-demos.js?v=2"></script>
@@ -141,7 +141,14 @@
           </div>
           <p class="result-description" id="result-description"></p>
           <div class="table-scroll" role="region" aria-label="Scrollable model results" tabindex="0"><table id="results-table"><caption class="sr-only" id="table-caption">Model results</caption><thead id="results-head"></thead><tbody id="results-body"></tbody></table></div>
-          <div class="table-footer"><span class="best-key">Best score</span></div>
+          <div class="table-footer">
+            <nav class="result-pages" aria-label="Results pages" hidden>
+              <button type="button" id="results-prev" aria-controls="results-body">Previous</button>
+              <span id="results-page" aria-live="polite"></span>
+              <button type="button" id="results-next" aria-controls="results-body">Next</button>
+            </nav>
+            <span class="best-key">Best score</span>
+          </div>
         </div>
       </div>
       <div class="metric-legend" id="metric-legend"></div>
