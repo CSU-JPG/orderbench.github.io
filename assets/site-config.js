@@ -15,7 +15,7 @@ window.ORDERBENCH_CONFIG = {
     {id: 3, name: 'North University of China'},
     {id: 4, name: 'Nanjing University of Science and Technology'}
   ],
-  arxivUrl: '',
+  arxivUrl: 'https://arxiv.org/abs/2612.24283',
   codeUrl: 'https://github.com/CSU-JPG/OrderBench',
   datasetUrl: 'https://huggingface.co/datasets/CSU-JPG/OrderBench',
   // Leave empty until the citation is ready.
