@@ -18,6 +18,13 @@ window.ORDERBENCH_CONFIG = {
   arxivUrl: 'https://arxiv.org/abs/2612.24283',
   codeUrl: 'https://github.com/CSU-JPG/OrderBench',
   datasetUrl: 'https://huggingface.co/datasets/CSU-JPG/OrderBench',
-  // Leave empty until the citation is ready.
-  bibtex: ''
+  bibtex: `@misc{yang2026orderbenchunifiedbenchmarktemporal,
+  title={Orderbench: A Unified Benchmark for Temporal and Causal Reasoning Across Multimodal, World-Model, and Embodied AI Systems},
+  author={Wanfang Yang and Zechen Bai and Weiming Han and Zijian Zhang and Rui Yan and Fuwei Zhang and Min Li and Alex Jinpeng Wang},
+  year={2026},
+  eprint={2612.24283},
+  archivePrefix={arXiv},
+  primaryClass={cs.AI},
+  url={https://arxiv.org/abs/2612.24283},
+}`
 };
